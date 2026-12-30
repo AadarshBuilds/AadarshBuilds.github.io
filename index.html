@@ -21,13 +21,35 @@ section{padding:40px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.65r
 #sculpture{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s;display:block}.scene.ready #sculpture{opacity:1}.scene-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font:120px/1 monospace;opacity:.7}.scene.ready .scene-fallback{display:none}
 .scene-caption{position:absolute;bottom:14px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font:11px monospace;letter-spacing:.06em;text-transform:uppercase}.scene-caption button{border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#18212be8;color:var(--text);cursor:pointer;font:inherit;letter-spacing:normal;text-transform:none}.scene-caption button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:740px){.scene{height:310px}}
-</style></head><body>
+
+/* Small screens and touch interaction */
+.skip-link{position:absolute;left:12px;top:8px;z-index:10;padding:10px 16px;background:var(--accent);color:var(--bg);border-radius:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap}.contact-links .btn{min-height:44px}.contact-links .primary{color:#142017}
+@media(max-width:740px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:42px 0 40px;gap:26px;grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(2.55rem,10vw,4rem);margin:14px 0 16px}
+  .lead{font-size:1rem;line-height:1.65}
+  .actions{margin-top:22px;gap:10px}.btn{min-height:44px;justify-content:center}
+  .scene{height:clamp(250px,70vw,340px)}
+  .scene-caption button{min-height:40px;padding:8px 10px}
+  section{padding:28px 0}.project{padding:18px}.sectionnote{margin-bottom:16px}
+  .navlinks a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:480px){
+  nav.wrap{height:auto;min-height:64px;flex-wrap:wrap;gap:0;padding:12px 0 4px}
+  .brand{font-size:1.15rem}.navlinks{width:100%;justify-content:space-between;gap:8px}
+  .hero{padding-top:28px}.actions .btn{flex:1 1 145px}
+  .contact-links .btn{flex:1 1 135px}
+}
+@media(hover:none){.project:hover{border-color:var(--line)}.btn:hover{filter:none}}
+</style></head><body><a class="skip-link" href="#top">Skip to content</a>
 <header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top"><span class="mark" aria-hidden="true">C</span>Aadarsh Builds</a><div class="navlinks"><a href="#about">About</a><a href="#work">Work</a><a href="https://github.com/AadarshBuilds">GitHub ↗</a></div></nav></header>
 <main class="wrap" id="top"><div class="hero"><div><div class="eyebrow"><span class="dot"></span> Student portfolio</div><h1>Hi, I’m Aadarsh<span>.</span></h1><p class="lead">I’m Aadarsh Kumar Yadav, a BCA student learning C programming and building my problem-solving skills through practice.</p><div class="actions"><a class="btn primary" href="#work">Explore my work ↓</a><a class="btn" href="https://github.com/AadarshBuilds">View GitHub ↗</a></div></div>
 <div class="scene" id="scene" aria-label="Interactive 3D geometric sculpture"><div class="scene-grid" aria-hidden="true"></div><div class="scene-fallback" aria-hidden="true">◈</div><canvas id="sculpture" aria-hidden="true"></canvas><div class="scene-caption"><span>01 / Geometry study</span><button id="motion" type="button" aria-pressed="false" hidden>Pause motion</button></div></div></div>
 <section id="about"><h2>About</h2><p class="sectionnote">My current focus is C fundamentals, from variables and input/output to conditions, loops, and number problems.</p><div class="tags" aria-label="Tools and topics"><span class="tag">C</span><span class="tag">GCC</span><span class="tag">Problem solving</span></div></section>
 <section id="work"><h2>Featured work</h2><p class="sectionnote">A project from my learning journey.</p><a class="project" href="https://github.com/AadarshBuilds/C-Programming-Journey"><div class="projecttitle">C Programming Journey <span class="arrow" aria-hidden="true">↗</span></div><p>A collection of C exercises covering programming basics, conditions, loops, and number problems.</p><span class="tag">C</span></a></section>
-<section id="contact"><h2>Connect</h2><p class="sectionnote">Find my repositories and programming progress on GitHub.</p><a class="textlink" href="https://github.com/AadarshBuilds">@AadarshBuilds ↗</a></section></main>
+<section id="contact"><h2>Connect</h2><p class="sectionnote">Connect with me on LinkedIn or explore my repositories on GitHub.</p><div class="contact-links"><a class="btn primary" href="https://www.linkedin.com/in/adarsh-ydv">LinkedIn ↗</a><a class="btn" href="https://github.com/AadarshBuilds">GitHub ↗</a></div></section></main>
 <footer><div class="wrap foot"><span>Aadarsh Kumar Yadav</span><a href="#top">Back to top ↑</a></div></footer><script type="module">
 const stage = document.querySelector('#scene');
 const canvas = document.querySelector('#sculpture');
@@ -65,7 +87,7 @@ try {
   function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();}
   function tick(ms){frame=0;if(!playing || document.hidden)return;const dt=last?Math.min((ms-last)/1000,0.05):0;last=ms;time+=dt;sculpture.rotation.y=-0.3+time*0.22+px*0.25;sculpture.rotation.x=0.35+Math.sin(time*0.6)*0.1+py*0.2;bead.position.set(Math.cos(time*0.45)*2.02,Math.sin(time*0.45)*0.85,Math.sin(time*0.45)*1.05);draw();frame=requestAnimationFrame(tick);}
   function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;toggle.textContent=playing?'Pause motion':'Resume motion';toggle.setAttribute('aria-pressed',String(!playing));if(playing&&!document.hidden)frame=requestAnimationFrame(tick);else draw();}
-  stage.addEventListener('pointermove',e=>{if(!playing)return;const r=stage.getBoundingClientRect();px=((e.clientX-r.left)/r.width-0.5)*2;py=((e.clientY-r.top)/r.height-0.5)*2;});
+  stage.addEventListener('pointermove',e=>{if(!playing || e.pointerType === 'touch')return;const r=stage.getBoundingClientRect();px=((e.clientX-r.left)/r.width-0.5)*2;py=((e.clientY-r.top)/r.height-0.5)*2;});
   stage.addEventListener('pointerleave',()=>{px=0;py=0;});
   toggle.addEventListener('click',()=>{playing=!playing;sync();});
   reduced.addEventListener('change',()=>{playing=!reduced.matches;sync();});
